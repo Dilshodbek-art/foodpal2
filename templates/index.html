@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>FoodPal - Premium Food Delivery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-spinner">
+            <div class="food-icon">🍔</div>
+            <div class="spinner-ring"></div>
+        </div>
+        <p class="loading-text">Loading delicious food...</p>
+    </div>
+
+    <!-- App Container -->
+    <div id="app" class="app-container" style="opacity: 0;">
+        
+        <!-- Top Header -->
+        <header class="top-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-placeholder">
+                        <span class="logo-emoji">🍔</span>
+                    </div>
+                    <div class="brand-info">
+                        <h1 class="brand-name">FoodPal</h1>
+                        <p class="brand-tagline">Premium Delivery</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            
+            <!-- Home/Menu Section -->
+            <section id="homeSection" class="content-section active">
+                <div class="section-header">
+                    <h2 class="section-title">Explore Our Menu</h2>
+                    <p class="section-subtitle">Delicious food, delivered fresh to your door</p>
+                </div>
+                <div id="menuGrid" class="menu-grid">
+                    <!-- Menu items loaded dynamically -->
+                </div>
+            </section>
+
+            <!-- Cart Section -->
+            <section id="cartSection" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">Your Cart</h2>
+                    <p class="section-subtitle">Review your order before checkout</p>
+                </div>
+                <div id="cartItems" class="cart-items">
+                    <!-- Cart items loaded dynamically -->
+                </div>
+                <div id="cartSummary" class="cart-summary">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="cartTotal" class="total-price">$0.00</span>
+                    </div>
+                    <button onclick="showCheckout()" class="btn btn-primary btn-block">
+                        Proceed to Checkout
+                        <span class="btn-icon">→</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Checkout Section -->
+            <section id="checkoutSection" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">Delivery Details</h2>
+                    <p class="section-subtitle">We'll deliver right to your door</p>
+                </div>
+                <form id="checkoutForm" class="checkout-form glass-card">
+                    <div class="form-group">
+                        <label for="customerName">
+                            <span class="label-icon">👤</span>
+                            Full Name
+                        </label>
+                        <input type="text" id="customerName" name="name" required placeholder="John Doe">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customerPhone">
+                            <span class="label-icon">📱</span>
+                            Phone Number
+                        </label>
+                        <input type="tel" id="customerPhone" name="phone" required placeholder="+1 (555) 000-0000">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="customerAddress">
+                            <span class="label-icon">📍</span>
+                            Delivery Address
+                        </label>
+                        <textarea id="customerAddress" name="address" required rows="3" placeholder="123 Main St, City, State, ZIP"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="specialInstructions">
+                            <span class="label-icon">📝</span>
+                            Special Instructions (Optional)
+                        </label>
+                        <textarea id="specialInstructions" name="instructions" rows="2" placeholder="e.g., Ring doorbell, leave at door"></textarea>
+                    </div>
+
+                    <div class="order-summary glass-card">
+                        <h3 class="summary-title">Order Summary</h3>
+                        <div id="checkoutItems" class="checkout-items"></div>
+                        <div class="summary-row total-row">
+                            <span>Total:</span>
+                            <span id="checkoutTotal" class="total-price">$0.00</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block btn-3d">
+                        <span class="btn-icon">✓</span>
+                        Confirm Order
+                    </button>
+                </form>
+            </section>
+
+            <!-- Success Section -->
+            <section id="successSection" class="content-section">
+                <div class="success-container">
+                    <div class="success-animation">
+                        <div class="checkmark-circle">
+                            <svg class="checkmark" viewBox="0 0 52 52">
+                                <circle class="checkmark-circle-bg" cx="26" cy="26" r="25" fill="none"/>
+                                <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <h2 class="success-title">Order Confirmed!</h2>
+                    <p class="success-message">Thank you for your order</p>
+                    <div class="order-id-badge">
+                        <span class="badge-label">Order ID:</span>
+                        <span id="orderIdDisplay" class="badge-value">#0</span>
+                    </div>
+                    <p class="success-info">We're preparing your food and it will be delivered shortly</p>
+                    <button onclick="resetOrder()" class="btn btn-primary btn-3d">
+                        Place Another Order
+                    </button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Floating Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-section="homeSection" onclick="navigateTo('homeSection')">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </button>
+            <button class="nav-item" data-section="cartSection" onclick="navigateTo('cartSection')">
+                <span class="nav-icon">🛒</span>
+                <span class="nav-label">Cart</span>
+                <span id="navCartBadge" class="nav-badge" style="display: none;">0</span>
+            </button>
+            <button class="nav-item" data-section="checkoutSection" onclick="navigateTo('checkoutSection')">
+                <span class="nav-icon">📦</span>
+                <span class="nav-label">Checkout</span>
+            </button>
+            <button class="nav-item" onclick="showProfile()">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">Profile</span>
+            </button>
+        </nav>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

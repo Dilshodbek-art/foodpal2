@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "name": "Classic Burger",
+    "description": "Juicy beef patty with lettuce, tomato, cheese, and special sauce",
+    "price": 8.99,
+    "emoji": "🍔",
+    "image": ""
+  },
+  {
+    "id": 2,
+    "name": "Pepperoni Pizza",
+    "description": "Hand-tossed pizza with mozzarella cheese and premium pepperoni",
+    "price": 12.99,
+    "emoji": "🍕",
+    "image": ""
+  },
+  {
+    "id": 3,
+    "name": "Chicken Wings",
+    "description": "Crispy wings with your choice of BBQ, Buffalo, or Honey Mustard sauce",
+    "price": 9.99,
+    "emoji": "🍗",
+    "image": ""
+  },
+  {
+    "id": 4,
+    "name": "Caesar Salad",
+    "description": "Fresh romaine lettuce, parmesan cheese, croutons, and Caesar dressing",
+    "price": 7.49,
+    "emoji": "🥗",
+    "image": ""
+  },
+  {
+    "id": 5,
+    "name": "Chocolate Milkshake",
+    "description": "Rich and creamy chocolate milkshake topped with whipped cream",
+    "price": 4.99,
+    "emoji": "🥤",
+    "image": ""
+  }
+]
